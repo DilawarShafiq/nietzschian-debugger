@@ -6,7 +6,14 @@ from dataclasses import dataclass
 from typing import Optional
 
 from ..types import Session, SessionOutcome
-from ..llm.client import stream_question, get_conversation_model, get_model_for_file, StreamCallbacks
+from ..llm import providers
+from ..llm.client import (
+    stream_question,
+    get_client,
+    get_conversation_model,
+    get_model_for_file,
+    StreamCallbacks,
+)
 from ..llm.prompts import get_system_prompt
 from ..llm.validator import (
     validate_response,
@@ -29,6 +36,7 @@ from ..ui.renderer import (
 
 EXIT_COMMANDS = {"exit", "quit"}
 SOLVE_COMMANDS = {"solved", "found it"}
+MODEL_COMMAND = "/model"
 
 
 @dataclass
@@ -103,6 +111,12 @@ async def run_session_loop(
 
             lower = trimmed.lower()
 
+            # Switch model: a command, not an answer, so it never enters the
+            # transcript. The pending question stays; the next one uses the new model.
+            if lower.split()[0] == MODEL_COMMAND:
+                _switch_model(trimmed[len(MODEL_COMMAND):].strip())
+                continue
+
             # Check exit commands
             if lower in EXIT_COMMANDS:
                 add_turn(session, current_question, "[exited]", model)
@@ -131,10 +145,11 @@ async def run_session_loop(
                         adaptive=adaptive,
                     )
                     messages = _build_conversation_messages(session, trimmed)
+                    model = get_conversation_model()
                     lifeline_q, _ = _generate_valid_question(
                         lifeline_prompt,
                         [*messages, {"role": "user", "content": "I give up. I cannot figure this out."}],
-                        get_conversation_model(),
+                        model,
                         tracker.lens,
                         session.problem_description,
                     )
@@ -217,6 +232,27 @@ async def run_session_loop(
         # Don't die silently — tell the developer the session broke and why.
         display_error(f"The session ended unexpectedly: {error}")
         return SessionLoopResult(outcome="abandoned")
+
+
+def _switch_model(spec: str) -> None:
+    """Handle `/model <spec>`: same spec format as the --model flag."""
+    if not spec:
+        display_dim(f"Current model: {_describe_model()}. Usage: /model <provider>[:model]")
+        return
+    try:
+        # Claude is validated first, so a missing key leaves the current provider on.
+        if spec.lower() in ("anthropic", "claude", "default"):
+            get_client()
+        providers.switch(spec)
+    except Exception as error:
+        display_error(f"{error} Still using {_describe_model()}.")
+        return
+    display_dim(f"Switched to {_describe_model()}.")
+
+
+def _describe_model() -> str:
+    provider = providers.active()
+    return f"{provider}:{providers.model_name()}" if provider else "claude"
 
 
 def _generate_valid_question(
