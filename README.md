@@ -389,6 +389,7 @@ honest thing you've written all week.
 |---------|--------|
 | `solved` or `found it` | End session — you found the root cause |
 | `I give up` | Get one lifeline question, then exit |
+| `/model <spec>` | Switch model mid-session, keeping the history (same spec as `--model`, e.g. `/model ollama:qwen2.5-coder`, `/model claude`). `/model` alone shows the current one |
 | `exit` or `quit` | Abandon session immediately |
 | `Ctrl+C` / `Ctrl+D` | Force quit |
 

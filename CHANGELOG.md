@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Added
+- **`/model <spec>` inside `debug`.** Switch provider or model mid-session and
+  keep the conversation; a bad spec explains itself and keeps the current model.
+
+### Fixed
+- The "I give up" lifeline question is now recorded under the model that wrote it.
+
 ## [0.5.3] — 2026-11-25
 
 ### Added

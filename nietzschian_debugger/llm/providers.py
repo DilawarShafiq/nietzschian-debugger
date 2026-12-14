@@ -90,6 +90,32 @@ def configure(spec: Optional[str]) -> None:
     _model = model or _DEFAULT_MODELS[name]
 
 
+def switch(spec: str) -> None:
+    """Change provider mid-session, keeping the current one if `spec` is unusable.
+
+    Stricter than configure(): an unknown name raises instead of silently falling
+    back to Claude, and a missing package, key or base URL is reported now rather
+    than on the next question. The model name itself is only checked by the
+    provider when it is first called.
+    """
+    global _provider, _model, _client_obj
+    name = spec.partition(":")[0].lower()
+    if spec.lower() not in ("anthropic", "claude", "default") and name not in _BASE_URLS:
+        known = ", ".join(["claude", *_BASE_URLS])
+        raise ProviderError(f"Unknown model '{spec}'. Use <provider>[:model], one of: {known}.")
+    if name == "custom" and not spec.partition(":")[2]:
+        raise ProviderError("The 'custom' provider needs a model name: custom:<model>.")
+
+    previous = (_provider, _model, _client_obj)
+    configure(spec)
+    try:
+        if _provider is not None:
+            _client()
+    except Exception:
+        _provider, _model, _client_obj = previous
+        raise
+
+
 def active() -> Optional[str]:
     """The active non-Anthropic provider, or None when using Claude."""
     return _provider
