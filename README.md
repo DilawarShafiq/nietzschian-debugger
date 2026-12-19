@@ -64,6 +64,28 @@ real lines. Back to normal: `/output-style default`.
 > adds the quote corpus, sessions, growth scoring, `predict` and `roast`.
 > Output style contributed by [Eluvade](https://github.com/Eluvade) (#3).
 
+### In OpenCode — as a plugin
+
+OpenCode users get the same voice as a selectable **Nietzsche** agent. It runs on
+the model you're already using in OpenCode — no separate API key.
+
+```bash
+opencode plugin add 'github:DilawarShafiq/nietzschian-debugger#main::path:plugins/opencode'
+```
+
+Then open OpenCode in your project, choose **Nietzsche** from `/agents` (or press
+**Shift+Tab** to cycle agents), and describe your bug. It can read files, search
+the code, and inspect `git diff` / `git log`; it cannot edit files, and shell
+commands outside a small read-only `git` allowlist ask first. Back to normal:
+select another agent such as **Build** the same way.
+
+> The OpenCode plugin is the debugger's voice as an agent, like the Claude Code
+> output style: it asks the model to hold the one-question, no-answers rule. The
+> CLI *enforces* it with a validator, and adds the quote corpus, sessions, growth
+> scoring, `predict` and `roast`. See
+> [`plugins/opencode/README.md`](plugins/opencode/README.md) for local-install and
+> permission details.
+
 ## Setup
 
 Set your Anthropic API key:

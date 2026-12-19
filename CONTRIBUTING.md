@@ -42,6 +42,7 @@ nietzschian demo
 | `nietzschian_debugger/commands/` | One file per command: `debug`, `predict`, `roast`, `demo`, `share` |
 | `nietzschian_debugger/quotes/corpus.py` | The philosopher quote collection |
 | `plugins/nietzschian/` | The Claude Code plugin (an output style) |
+| `plugins/opencode/` | The OpenCode plugin (registers the Nietzsche agent) |
 | `tests/` | `pytest` unit tests |
 
 ## Good first contributions
