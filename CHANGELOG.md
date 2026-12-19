@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Added
+- **OpenCode plugin — the Nietzsche agent.** OpenCode users can install the
+  debugger as a plugin and select **Nietzsche** from `/agents` (or
+  `Shift+Tab`). It runs on the model already configured in OpenCode, reads the
+  repo, and never edits: the `edit` action and subagents are denied, and shell
+  commands outside a read-only `git` allowlist ask first. Install with
+  `opencode plugin add 'github:DilawarShafiq/nietzschian-debugger#main::path:plugins/opencode'`.
+
 ## [0.5.3] — 2026-11-25
 
 ### Added

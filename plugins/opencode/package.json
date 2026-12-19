@@ -1,0 +1,33 @@
+{
+  "name": "opencode-nietzschian-debugger",
+  "version": "0.5.3",
+  "description": "The Nietzschian Debugger as an OpenCode agent: it asks one question per turn and never hands over the fix.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Dilawar Shafiq"
+  },
+  "homepage": "https://github.com/DilawarShafiq/nietzschian-debugger",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DilawarShafiq/nietzschian-debugger.git",
+    "directory": "plugins/opencode"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "debugging",
+    "socratic",
+    "learning",
+    "agent"
+  ],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "^2.5.1"
+  }
+}
